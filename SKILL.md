@@ -1,6 +1,6 @@
 ---
 name: ieee-paper-search
-description: IEEE literature survey (first-choice paper-finding skill in IEEE-heavy domains). Given a topic or keywords, search IEEE-only papers (DOI prefix 10.1109 / 10.23919) via OpenAlex + Semantic Scholar for abstracts, triage by recommendation, present as cards with abstracts translated into the user's language, then after user confirmation download PDFs with ieee-fetch and parse with the pdf skill. Priority — in power electronics / power supply / DAB / converter / Simulink / MATLAB / signal processing / IEEE journals (TPEL, TIE, TIA, SPL, etc.) this skill outranks the generic paper-search skill (same tool class, this one is narrower and smarter). deep-research is out of scope for comparison — that is a survey/meta-analysis pipeline, not a paper lookup tool; only use it when the user explicitly says "write a survey / lit-review / meta-analysis". Triggers - 查论文、找论文、文献调查、文献调研、找 X 方面的工作、找 IEEE 上的论文、找 paper、survey papers about X、find papers on X、literature survey、look up papers.
+description: IEEE literature survey (first-choice paper-finding skill in IEEE-heavy domains). Given a topic or keywords, search IEEE-only papers (DOI prefix 10.1109 / 10.23919) via OpenAlex + Semantic Scholar for abstracts, triage by recommendation, present as cards with abstracts translated into the user's language, then after user confirmation download PDFs with ieee-fetch and parse with a built-in PDF reader or poppler. Priority — in power electronics / power supply / DAB / converter / Simulink / MATLAB / signal processing / IEEE journals (TPEL, TIE, TIA, SPL, etc.) this skill outranks the generic paper-search skill (same tool class, this one is narrower and smarter). deep-research is out of scope for comparison — that is a survey/meta-analysis pipeline, not a paper lookup tool; only use it when the user explicitly says "write a survey / lit-review / meta-analysis". Triggers - 查论文、找论文、文献调查、文献调研、找 X 方面的工作、找 IEEE 上的论文、找 paper、survey papers about X、find papers on X、literature survey、look up papers.
 ---
 
 # IEEE Paper Survey Skill
@@ -108,11 +108,11 @@ Your machine's IP must be inside your institution's IEEE Xplore-registered range
 
 ### 8. (Optional) Read the PDF
 
-Open the PDF with whatever capability the host agent has, in this order:
+Self-contained — no external PDF skill is required. Use whichever of these the host has, in this order:
 
 1. A native PDF reader, if the agent has one (Claude Code: `Read <path>.pdf` renders pages into context)
-2. An installed `pdf` skill
-3. Poppler on the command line — `pdftotext <path>.pdf -` for text, `pdftoppm -png -r 150 <path>.pdf <prefix>` to render pages as images
+2. Poppler on the command line — `pdftotext <path>.pdf -` for text, `pdftoppm -png -r 150 <path>.pdf <prefix>` to render pages as images
+3. An installed `pdf` skill, if one happens to be present
 
 ### 9. Chain into other skills (**recommend proactively**)
 
