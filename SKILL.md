@@ -19,11 +19,9 @@ When asked "what papers are out there on X", run this pipeline: search → de-no
 
 ### 1. Confirm the search with the user (**3 questions, before any search**)
 
-Send these three in one message, in the user's language, then **wait for the reply — run no search command first**. Pre-fill what the request already states so the user only confirms; still send all three.
+Ask three short questions in one message, in the user's language, then **wait for the reply — run no search command first**. Write them from this conversation, not from a fixed list: ask what is still open about the target (what to find), the method (keyword search, or following one paper's references and citing papers) and the limits (years, journal or conference, author group or affiliation, …). Do not re-ask what the request already states.
 
-1. **Target** — what to find. Propose the query you would run: keywords too broad ("DAB converter") get one qualifier ("DAB converter ZVS modulation"); a more specific query means less noise.
-2. **Method** — keyword search, or follow one paper's references and citing papers, or both. Following needs the seed's DOI: title only → run the keyword search first to get it. Both → keyword search first, then the seed.
-3. **Scope** — years (all / last 3 years / since a year), and whether to search arXiv too (only entries carrying an IEEE DOI survive step 3).
+Keywords too broad ("DAB converter") → propose one qualifier in a question ("DAB converter ZVS modulation"); a more specific query means less noise.
 
 Skip this step only when the user hands over a DOI / arnumber / IEEE URL and asks for its PDF → go to step 7.
 

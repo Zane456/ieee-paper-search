@@ -127,7 +127,7 @@ ieee-fetch 10374220 /tmp/paper.pdf
 
 | Stage | Tool | Detail |
 |---|---|---|
-| Confirm | 3 questions | target, method (keyword search or citation chase), scope (years, preprints) — asked before any search |
+| Confirm | 3 questions | written from your request — what to find, keyword search or citation chase, limits such as years, venue or affiliation — asked before any search |
 | Search | paper-search-mcp CLI | `-s openalex,semantic`, 8 hits per source, optional year filter |
 | Citation chase | [references/citation-chase.md](references/citation-chase.md) | from one seed paper: its references and the IEEE papers citing it, most-cited first |
 | Filter | DOI prefix | keep `10.1109/` and `10.23919/` only, dedup by DOI |
