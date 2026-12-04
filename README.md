@@ -36,11 +36,11 @@ This skill is useless without all three of these. Check them before installing.
 
    | Tool | What it is for | Install |
    |---|---|---|
-   | [`uv`](https://docs.astral.sh/uv/) | runs the search backend | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+   | [`uv`](https://docs.astral.sh/uv/) | runs the search backend | `curl -LsSf https://astral.sh/uv/install.sh \| sh`; Windows: `pip install uv` |
    | [paper-search-mcp](https://github.com/openags/paper-search-mcp) | the search backend itself — queries OpenAlex + Semantic Scholar | step 3 of Install, below |
    | `git` | clones this skill and the backend | preinstalled, or `brew install git` |
-   | `bash` + `curl` | `ieee-fetch` is a bash script driving curl | preinstalled on macOS and Linux |
-   | [Poppler](https://poppler.freedesktop.org/) | **optional** — reading the downloaded PDFs, only needed if your agent has no PDF reader of its own and no `pdf` skill (see step 8 of `SKILL.md`) | `brew install poppler` / `apt install poppler-utils` |
+   | `bash` + `curl` | `ieee-fetch` is a bash script driving curl | preinstalled on macOS and Linux; Windows: Git Bash (ships with Git for Windows) |
+   | [Poppler](https://poppler.freedesktop.org/) | **optional** — reading the downloaded PDFs, only needed if your agent has no PDF reader of its own and no `pdf` skill (see step 8 of `SKILL.md`) | `brew install poppler` / `apt install poppler-utils` / Windows: `winget install oschwartz10612.Poppler` |
 
    No IEEE account, no API key, no paid service. Institutional access is by IP alone (point 1).
 

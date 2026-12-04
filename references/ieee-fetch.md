@@ -1,6 +1,6 @@
 # ieee-fetch tool
 
-Installed at `~/.local/bin/ieee-fetch` (a copy lives in this repo under `scripts/`). Pure curl, no browser.
+Lives in this skill at `scripts/ieee-fetch`; run it as `bash ~/.claude/skills/ieee-paper-search/scripts/ieee-fetch …` (no install; macOS, Linux, Windows Git Bash). The bare `ieee-fetch` below works only if you copied it onto PATH. Pure curl, no browser.
 
 ## Usage
 

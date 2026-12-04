@@ -29,7 +29,7 @@ uv run --directory ~/paper-search-mcp paper-search search "<query>" \
 
 (Adjust `--directory` if paper-search-mcp is cloned elsewhere — see README.)
 
-**If this command cannot run** — sandboxed or read-only environment, `uv` missing, backend not installed (note `uv run` writes a venv cache, which a read-only policy blocks) — **say so and stop**. Never silently substitute hand-rolled API calls: the source choice below is load-bearing, and a quiet fallback discards it without the user ever knowing.
+**If this command cannot run** — sandboxed or read-only environment, `uv` missing, backend not installed (note `uv run` writes a venv cache, which a read-only policy blocks) — **say so and stop**. Never silently substitute hand-rolled API calls: the source choice below is load-bearing, and a quiet fallback discards it without the user ever knowing. One source failing (`errors` in the JSON, e.g. Semantic Scholar HTTP 429) is not a stop: triage what the other returned and name the failed source ([failure-modes.md](references/failure-modes.md) §1).
 
 Parameters:
 - `-n 8`: 8 hits per source (after dedup usually 8-15 papers, enough to triage)
@@ -98,7 +98,7 @@ Full template and examples: [references/output-template.md](references/output-te
 
 ### 7. Fetch full text
 
-**Single path**: `ieee-fetch <arnumber|url>`
+**Single path**: `bash ~/.claude/skills/ieee-paper-search/scripts/ieee-fetch <arnumber|url>` (the script inside this skill; no install, works in Git Bash too)
 
 Downloads to `<skill-root>/downloads/ieee-<arnumber>.pdf` by default. The script resolves its own location, so this lands beside the skill wherever it is installed; override with `$IEEE_FETCH_DIR`. It auto-appends a line (time / filename / size) to `INDEX.md` in the same directory. To see what has been downloaded, read that INDEX.md — **never `ls` the whole PDF pile into context**.
 

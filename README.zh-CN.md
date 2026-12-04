@@ -36,11 +36,11 @@
 
    | 工具 | 用来干什么 | 安装 |
    |---|---|---|
-   | [`uv`](https://docs.astral.sh/uv/) | 跑搜索后端 | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+   | [`uv`](https://docs.astral.sh/uv/) | 跑搜索后端 | `curl -LsSf https://astral.sh/uv/install.sh \| sh`；Windows：`pip install uv` |
    | [paper-search-mcp](https://github.com/openags/paper-search-mcp) | 搜索后端本体，查 OpenAlex + Semantic Scholar | 见下面安装第 3 步 |
    | `git` | 克隆本 skill 和后端 | 自带，或 `brew install git` |
-   | `bash` + `curl` | `ieee-fetch` 是个驱动 curl 的 bash 脚本 | macOS 和 Linux 自带 |
-   | [Poppler](https://poppler.freedesktop.org/) | **可选**，读下载好的 PDF 用。仅当你的 agent 既没有自带 PDF 读取能力、也没装 `pdf` skill 时才需要（见 `SKILL.md` 第 8 步） | `brew install poppler` / `apt install poppler-utils` |
+   | `bash` + `curl` | `ieee-fetch` 是个驱动 curl 的 bash 脚本 | macOS 和 Linux 自带；Windows 用 Git Bash（随 Git for Windows 安装） |
+   | [Poppler](https://poppler.freedesktop.org/) | **可选**，读下载好的 PDF 用。仅当你的 agent 既没有自带 PDF 读取能力、也没装 `pdf` skill 时才需要（见 `SKILL.md` 第 8 步） | `brew install poppler` / `apt install poppler-utils` / Windows：`winget install oschwartz10612.Poppler` |
 
    不需要 IEEE 账号，不需要 API key，不需要付费服务。机构权限只认 IP（见第 1 条）。
 

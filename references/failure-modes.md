@@ -18,6 +18,11 @@
 
 ---
 
+❌ Semantic Scholar errors (`errors.semantic` in the JSON): HTTP 429 = anonymous shared quota exhausted (common, repeats for minutes); `getaddrinfo failed` = flaky DNS
+✅ Carry on with the OpenAlex hits (abstract, DOI, citation count all present) and tell the user Semantic was down. Persistent 429 → free key from https://www.semanticscholar.org/product/api, set `SEMANTIC_SCHOLAR_API_KEY`
+
+---
+
 ## 2. Search keywords
 
 ❌ `"DAB converter"` alone

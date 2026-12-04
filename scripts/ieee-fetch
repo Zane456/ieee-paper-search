@@ -50,7 +50,7 @@ else
   OUT="$2"
 fi
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
-JAR="$(mktemp -t ieee-cookies)"
+JAR="$(mktemp "${TMPDIR:-/tmp}/ieee-cookies.XXXXXX")"  # portable: macOS, Linux, Git Bash
 trap 'rm -f "$JAR"' EXIT
 
 # step 1: warm session (lets IEEE assign institutional CloudFront cookies based on IP)
