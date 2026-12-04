@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ieee-fetch <arnumber> [output.pdf]
+# ieee-fetch <doi|arnumber|url> [output.pdf]
 # Download an IEEE Xplore paper PDF via institutional network access
 # (cookieless from the user's view — IEEE grants access by IP).
 # Requires your IP to be inside your institution's IEEE Xplore-registered
@@ -22,7 +22,9 @@ DEFAULT_DIR="${IEEE_FETCH_DIR:-$SKILL_ROOT/downloads}"
 INDEX_FILE="$DEFAULT_DIR/INDEX.md"
 
 if [[ $# -lt 1 ]]; then
-  echo "usage: ieee-fetch <arnumber|url> [output.pdf]" >&2
+  echo "usage: ieee-fetch <doi|arnumber|url> [output.pdf]" >&2
+  echo "  doi forms accepted (IEEE prefixes only):" >&2
+  echo "    10.1109/...   10.23919/...   https://doi.org/10.1109/..." >&2
   echo "  url forms accepted:" >&2
   echo "    /document/NNNNNN" >&2
   echo "    /stamp/stamp.jsp?...&arnumber=NNNNNN" >&2
@@ -31,6 +33,9 @@ if [[ $# -lt 1 ]]; then
   exit 1
 fi
 
+UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+DOI_RE='(10\.(1109|23919)/[^[:space:]?#]+)'
+
 IN="$1"
 if [[ "$IN" =~ ^[0-9]+$ ]]; then
   AR="$IN"
@@ -38,6 +43,16 @@ elif [[ "$IN" =~ arnumber=([0-9]+) ]]; then
   AR="${BASH_REMATCH[1]}"
 elif [[ "$IN" =~ /document/([0-9]+) ]]; then
   AR="${BASH_REMATCH[1]}"
+elif [[ "$IN" =~ $DOI_RE ]]; then
+  # DOI: follow the doi.org redirect to the IEEE /document/<arnumber> page
+  DOI="${BASH_REMATCH[1]}"
+  LANDING="$(curl -sIL -A "$UA" -o /dev/null -w '%{url_effective}' "https://doi.org/${DOI}" || true)"
+  if [[ "$LANDING" =~ /document/([0-9]+) ]]; then
+    AR="${BASH_REMATCH[1]}"
+  else
+    echo "could not resolve DOI to an IEEE document: $DOI -> ${LANDING:-no response}" >&2
+    exit 1
+  fi
 else
   echo "could not extract arnumber from: $IN" >&2
   exit 1
@@ -49,7 +64,6 @@ if [[ -z "${2:-}" ]]; then
 else
   OUT="$2"
 fi
-UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
 JAR="$(mktemp "${TMPDIR:-/tmp}/ieee-cookies.XXXXXX")"  # portable: macOS, Linux, Git Bash
 trap 'rm -f "$JAR"' EXIT
 

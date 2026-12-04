@@ -117,6 +117,7 @@ paper-search-mcp 如果克隆到别处，改一下 `SKILL.md` 里那行 `uv run 
 下载器也可单独使用，
 
 ```bash
+ieee-fetch 10.1109/tpel.2013.2292026   # 用 DOI
 ieee-fetch 10374220
 ieee-fetch "https://ieeexplore.ieee.org/document/10374220"
 ieee-fetch 10374220 /tmp/paper.pdf
@@ -126,6 +127,7 @@ ieee-fetch 10374220 /tmp/paper.pdf
 
 | 阶段 | 工具 | 细节 |
 |---|---|---|
+| 确认 | 3 个问题 | 搜索目标、搜索方式（关键词搜索或引用追踪）、范围（年份、是否含预印本），搜索前先问 |
 | 搜索 | paper-search-mcp CLI | `-s openalex,semantic`，每源 8 条，可加年份过滤 |
 | 引用追踪 | [references/citation-chase.md](references/citation-chase.md) | 从一篇论文出发，找它的参考文献和引用它的 IEEE 论文，按引用数排序 |
 | 过滤 | DOI 前缀 | 只留 `10.1109/` 和 `10.23919/`，按 DOI 去重 |

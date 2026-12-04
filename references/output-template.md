@@ -2,6 +2,27 @@
 
 Hard requirement: each recommended paper is presented as a **card**, and the abstract is **translated into the user's conversation language** (never pasted in raw English).
 
+## Card skeleton
+
+Card format, one per recommended paper:
+
+```
+### [N] Original paper title (keep English)
+
+🔗 https://doi.org/10.1109/xxx
+📅 <year> · 📍 <venue short name, e.g. TPEL / IECON> · 📊 citations <N>
+👤 <first author; corresponding author (et al.)>
+
+**Abstract (translated)**: <translate the English abstract into the user's
+conversation language, 2-4 sentences, keeping method / key novelty /
+experimental results / validation scale>
+
+💡 **Verdict**: <must-read / representative / new-method / background / ...>
+(one-sentence reason)
+
+---
+```
+
 ## Standard card format
 
 The example below is rendered for a Chinese-speaking user; for other users translate the abstract into their language instead.
@@ -78,8 +99,8 @@ Length: **2-4 sentences**. Longer is padding, shorter loses information.
 
 | Verdict | Trigger condition |
 |---|---|
-| **must-read** | high citations (>50) + top journal (TPEL / TPAMI ...) + keywords in title |
-| **representative** | mid-high citations (10-50) + top journal or conference |
+| **must-read** | high citations (>100) + top journal (TPEL / TPAMI ...) + keywords in title |
+| **representative** | mid-high citations (50-100) + top journal or conference |
 | **new-method** | low citations but <2 years + top journal + novel angle |
 | **background** | old foundational paper, for building concepts |
 | **optional** | related but off the main line |

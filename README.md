@@ -117,6 +117,7 @@ The skill auto-triggers on paper-survey phrasing. Downloads land in `downloads/`
 You can also use the downloader standalone:
 
 ```bash
+ieee-fetch 10.1109/tpel.2013.2292026   # by DOI
 ieee-fetch 10374220
 ieee-fetch "https://ieeexplore.ieee.org/document/10374220"
 ieee-fetch 10374220 /tmp/paper.pdf
@@ -126,6 +127,7 @@ ieee-fetch 10374220 /tmp/paper.pdf
 
 | Stage | Tool | Detail |
 |---|---|---|
+| Confirm | 3 questions | target, method (keyword search or citation chase), scope (years, preprints) — asked before any search |
 | Search | paper-search-mcp CLI | `-s openalex,semantic`, 8 hits per source, optional year filter |
 | Citation chase | [references/citation-chase.md](references/citation-chase.md) | from one seed paper: its references and the IEEE papers citing it, most-cited first |
 | Filter | DOI prefix | keep `10.1109/` and `10.23919/` only, dedup by DOI |

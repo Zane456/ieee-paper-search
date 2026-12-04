@@ -17,8 +17,15 @@ When asked "what papers are out there on X", run this pipeline: search → de-no
 
 ## Main flow
 
-### 1. Tighten the query
-If the user's keywords are too broad ("DAB converter"), add one qualifier ("DAB converter ZVS modulation"). A more specific query means less noise.
+### 1. Confirm the search with the user (**3 questions, before any search**)
+
+Send these three in one message, in the user's language, then **wait for the reply — run no search command first**. Pre-fill what the request already states so the user only confirms; still send all three.
+
+1. **Target** — what to find. Propose the query you would run: keywords too broad ("DAB converter") get one qualifier ("DAB converter ZVS modulation"); a more specific query means less noise.
+2. **Method** — keyword search, or follow one paper's references and citing papers, or both. Following needs the seed's DOI: title only → run the keyword search first to get it. Both → keyword search first, then the seed.
+3. **Scope** — years (all / last 3 years / since a year), and whether to search arXiv too (only entries carrying an IEEE DOI survive step 3).
+
+Skip this step only when the user hands over a DOI / arnumber / IEEE URL and asks for its PDF → go to step 7.
 
 ### 2. Search (**hard constraint**)
 
@@ -44,11 +51,6 @@ Special case: add `arxiv` when preprints are wanted (`-s openalex,semantic,arxiv
 
 **Hard filter**: keep only papers whose DOI prefix ∈ {`10.1109/`, `10.23919/`}, drop everything else. Rationale — the only reliable full-text path in this skill is `ieee-fetch`; a non-IEEE paper survives triage but its PDF is unreachable, wasting the user's time.
 
-Concretely, filter the `papers[*]` array of the `paper-search` JSON output:
-```
-keep iff paper.doi startswith "10.1109/" or "10.23919/"
-```
-
 Then on the survivors:
 - Drop off-domain hits (a DAB search must not include Cuk converters or NLP "converter" papers)
 - Dedup by DOI (the same IEEE paper may appear once each in openalex + semantic + arxiv; keep any one)
@@ -57,84 +59,37 @@ Then on the survivors:
 
 ### 4. Rank
 
-Priority order:
-1. **Citation count** (>50 anchor, >10 active, <10 judge by year)
-2. **Venue tier** (top journal > top conference > regular journal > preprint)
-3. **Year** (<3 years for SOTA, >5 years for foundational)
-4. **Authors/affiliation** (bonus for anchor groups in the field)
+Priority order: citation count → venue tier → year → authors/affiliation.
 
-Detailed criteria: [references/triage.md](references/triage.md)
+**Before ranking, read [references/triage.md](references/triage.md)** — the citation bands and venue tiers live only there.
 
 ### 5. Card-style presentation (**critical — never use tables**)
 
-Card format, one per recommended paper:
-
-```
-### [N] Original paper title (keep English)
-
-🔗 https://doi.org/10.1109/xxx
-📅 <year> · 📍 <venue short name, e.g. TPEL / IECON> · 📊 citations <N>
-👤 <first author; corresponding author (et al.)>
-
-**Abstract (translated)**: <translate the English abstract into the user's
-conversation language, 2-4 sentences, keeping method / key novelty /
-experimental results / validation scale>
-
-💡 **Verdict**: <must-read / representative / new-method / background / ...>
-(one-sentence reason)
-
----
-```
+**Before writing the first card, read [references/output-template.md](references/output-template.md)** — card skeleton, translation rules, verdict words, the closing paragraph for dropped papers. One card per recommended paper.
 
 Requirements:
 - **List only the recommended ones** (already triaged); dropped papers get a one-line dismissal at the end
 - **Always translate** the abstract into the user's conversation language — never paste the raw English abstract
 - Link as `https://doi.org/<doi>` (directly clickable)
 
-Full template and examples: [references/output-template.md](references/output-template.md)
-
 ### 6. Wait for the user to pick
 **No proactive bulk download.** After the cards, ask "which ones do you want in full text / change keywords / follow one paper's references and citing papers?"
 
 ### 7. Fetch full text
 
-**Single path**: `bash ~/.claude/skills/ieee-paper-search/scripts/ieee-fetch <arnumber|url>` (the script inside this skill; no install, works in Git Bash too)
+**Single path**: `bash <skill-root>/scripts/ieee-fetch <doi|arnumber|url>` — the script [scripts/ieee-fetch](scripts/ieee-fetch) inside this skill; `<skill-root>` is the folder holding this SKILL.md (Claude Code: `~/.claude/skills/ieee-paper-search`). Pass the card's DOI as is. No install; macOS, Linux, Windows Git Bash.
 
-Downloads to `<skill-root>/downloads/ieee-<arnumber>.pdf` by default. The script resolves its own location, so this lands beside the skill wherever it is installed; override with `$IEEE_FETCH_DIR`. It auto-appends a line (time / filename / size) to `INDEX.md` in the same directory. To see what has been downloaded, read that INDEX.md — **never `ls` the whole PDF pile into context**.
+- PDFs land in `<skill-root>/downloads/`, logged in its `INDEX.md`. To see what has been downloaded, read that INDEX.md — **never `ls` the whole PDF pile into context**.
+- The machine's IP must be inside the institution's IEEE Xplore range (campus network or VPN).
+- Any non-PDF result, HTTP 502, a batch of papers, or "why not `paper-search download`" → read [references/ieee-fetch.md](references/ieee-fetch.md).
 
-Your machine's IP must be inside your institution's IEEE Xplore-registered range (campus network or VPN). Detailed constraints: [references/ieee-fetch.md](references/ieee-fetch.md).
+### 8. Read the PDF, then offer the next step (**recommend proactively**)
 
-> Why not `paper-search download`: IEEE does not expose PDFs to paper-search's built-in downloader, even behind an institutional VPN. `ieee-fetch` is a session-warmed curl written specifically for IEEE, ~6 s per paper.
->
-> For IEEE preprints **also hosted on arxiv** (search result shows source `arxiv` + DOI `10.1109/...`), the arxiv `pdf_url` is a fallback via plain curl (no VPN needed), but the preferred path is still `ieee-fetch` for the IEEE version of record.
-
-### 8. (Optional) Read the PDF
-
-Self-contained — no external PDF skill is required. Use whichever of these the host has, in this order:
-
-1. A native PDF reader, if the agent has one (Claude Code: `Read <path>.pdf` renders pages into context)
-2. Poppler on the command line — `pdftotext <path>.pdf -` for text, `pdftoppm -png -r 150 <path>.pdf <prefix>` to render pages as images
-3. An installed `pdf` skill, if one happens to be present
-
-### 9. Chain into other skills (**recommend proactively**)
-
-After the PDFs land, **check what is actually installed**, then ask whether to chain. The rows below are intents to match against the host's skill list, not skills you may assume exist.
-
-| User intent | Look for |
-|---|---|
-| Extract tables / figures / annotations / references from PDFs | a PDF-processing skill |
-| Turn several papers into a survey | a deep-research / literature-review pipeline |
-| Write a paper on top of these references | an academic-writing skill |
-
-Ask format: "Downloaded. Continue with — A. <installed skill> / B. <installed skill> / C. something else?" If nothing relevant is installed, just ask what the user wants next. Never name a skill you have not confirmed, and never act silently.
+After a PDF lands, read [references/after-download.md](references/after-download.md) — which PDF reader to use, and how to offer a follow-up skill. Never name a skill you have not confirmed is installed, and never act silently.
 
 ## Common pitfalls
 
-See [references/failure-modes.md](references/failure-modes.md). The three that bite most:
-
-1. **Searching IEEE topics with crossref alone** → all abstracts empty, triage impossible
-2. **Searching with `-s all`** → noise explosion (Hindi NLP, Cuk converter, other false hits)
-3. **Running ieee-fetch without the institutional VPN** → HTTP 502 "Temporarily Unavailable"
+A command errors, results look wrong, or triage has no abstracts → read [references/failure-modes.md](references/failure-modes.md).
 
 ## Golden case
 
