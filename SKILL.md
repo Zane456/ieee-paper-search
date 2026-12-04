@@ -1,6 +1,6 @@
 ---
 name: ieee-paper-search
-description: IEEE literature survey (first-choice paper-finding skill in IEEE-heavy domains). Given a topic or keywords, search IEEE-only papers (DOI prefix 10.1109 / 10.23919) via OpenAlex + Semantic Scholar for abstracts, triage by recommendation, present as cards with abstracts translated into the user's language, then after user confirmation download PDFs with ieee-fetch and parse with a built-in PDF reader or poppler. Priority — in power electronics / power supply / DAB / converter / Simulink / MATLAB / signal processing / IEEE journals (TPEL, TIE, TIA, SPL, etc.) this skill outranks the generic paper-search skill (same tool class, this one is narrower and smarter). deep-research is out of scope for comparison — that is a survey/meta-analysis pipeline, not a paper lookup tool; only use it when the user explicitly says "write a survey / lit-review / meta-analysis". Triggers - 查论文、找论文、文献调查、文献调研、找 X 方面的工作、找 IEEE 上的论文、找 paper、survey papers about X、find papers on X、literature survey、look up papers.
+description: IEEE literature survey (first-choice paper-finding skill in IEEE-heavy domains). Given a topic, keywords, or a seed paper, search IEEE-only papers (DOI prefix 10.1109 / 10.23919) via OpenAlex + Semantic Scholar for abstracts, triage by recommendation, present as cards with abstracts translated into the user's language, then after user confirmation download PDFs with ieee-fetch and parse with a built-in PDF reader or poppler. Priority — in power electronics / power supply / DAB / converter / Simulink / MATLAB / signal processing / IEEE journals (TPEL, TIE, TIA, SPL, etc.) this skill outranks the generic paper-search skill (same tool class, this one is narrower and smarter). deep-research is out of scope for comparison — that is a survey/meta-analysis pipeline, not a paper lookup tool; only use it when the user explicitly says "write a survey / lit-review / meta-analysis". Triggers - 查论文、找论文、文献调查、文献调研、找 X 方面的工作、找 IEEE 上的论文、找 paper、survey papers about X、find papers on X、literature survey、look up papers、引用追踪、被引.
 ---
 
 # IEEE Paper Survey Skill
@@ -12,7 +12,7 @@ When asked "what papers are out there on X", run this pipeline: search → de-no
 ## What it does NOT do
 
 - Does not write survey articles (that is `deep-research`, if installed)
-- No citation graphs, no meta-analysis
+- No citation-graph drawing, no meta-analysis; following citations is one hop from one seed paper only
 - Never bulk-downloads dozens of PDFs without user confirmation
 
 ## Main flow
@@ -37,6 +37,8 @@ Parameters:
 - `-y <year>`: year filter (Semantic Scholar side). Add proactively when the user says "last 3 years" / "latest" / "since 2022". Format `2022` or `2020-2024`
 
 Special case: add `arxiv` when preprints are wanted (`-s openalex,semantic,arxiv`).
+
+**Seed-paper variant** — the user names one paper and asks what it cites or who cites it ("按这篇的引用继续搜", "谁引用了它", "papers citing X"): read [references/citation-chase.md](references/citation-chase.md), run its commands in place of the search above, then continue from step 3.
 
 ### 3. De-noise + dedup + **IEEE-only filter**
 
@@ -92,7 +94,7 @@ Requirements:
 Full template and examples: [references/output-template.md](references/output-template.md)
 
 ### 6. Wait for the user to pick
-**No proactive bulk download.** After the cards, ask "which ones do you want in full text / or change keywords?"
+**No proactive bulk download.** After the cards, ask "which ones do you want in full text / change keywords / follow one paper's references and citing papers?"
 
 ### 7. Fetch full text
 

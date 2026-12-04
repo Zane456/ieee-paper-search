@@ -69,4 +69,4 @@ done
 
 - Abstracts for the missing entries were not backfilled → if the user had continued, query openalex individually by DOI
 - No PDFs downloaded (the user did not ask) → ending the flow there is fine
-- No backward citation chase ("recent papers citing this anchor") → possible, but not mandatory in this skill
+- No citation chase ("recent papers citing this anchor") → the seed-paper variant of step 2 does this; offer it at step 6

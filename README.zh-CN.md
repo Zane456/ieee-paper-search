@@ -110,6 +110,7 @@ paper-search-mcp 如果克隆到别处，改一下 `SKILL.md` 里那行 `uv run 
 - "查一下 DAB converter ZVS modulation 方面的论文"
 - "find papers on model predictive control for three-level inverters"
 - "近 3 年 GaN 门极驱动设计的论文调研一下"
+- "10.1109/28.67533 这篇引用了哪些论文，又被哪些 IEEE 论文引用？"（顺着一篇论文的参考文献和被引继续找）
 
 论文调研类措辞会自动触发本 skill。PDF 默认落在 skill 文件夹的 `downloads/` 里（已 gitignore），带自动维护的 `INDEX.md` 索引。用 `$IEEE_FETCH_DIR` 可改位置。
 
@@ -126,6 +127,7 @@ ieee-fetch 10374220 /tmp/paper.pdf
 | 阶段 | 工具 | 细节 |
 |---|---|---|
 | 搜索 | paper-search-mcp CLI | `-s openalex,semantic`，每源 8 条，可加年份过滤 |
+| 引用追踪 | [references/citation-chase.md](references/citation-chase.md) | 从一篇论文出发，找它的参考文献和引用它的 IEEE 论文，按引用数排序 |
 | 过滤 | DOI 前缀 | 只留 `10.1109/` 和 `10.23919/`，按 DOI 去重 |
 | 筛选 | [references/triage.md](references/triage.md) | 引用数 → venue 层级 → 年份 → 作者团队 |
 | 呈现 | [references/output-template.md](references/output-template.md) | 卡片 + 翻译摘要 + 判断词 |

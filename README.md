@@ -110,6 +110,7 @@ In Claude Code, just ask in natural language:
 - "查一下 DAB converter ZVS modulation 方面的论文" (any language works)
 - "find papers on model predictive control for three-level inverters"
 - "survey papers about GaN gate driver design, last 3 years"
+- "which IEEE papers cite 10.1109/28.67533, and what does it cite?" (follow one paper's references and citing papers)
 
 The skill auto-triggers on paper-survey phrasing. Downloads land in `downloads/` inside the skill folder (gitignored), with an auto-maintained `INDEX.md`. Override the location with `$IEEE_FETCH_DIR`.
 
@@ -126,6 +127,7 @@ ieee-fetch 10374220 /tmp/paper.pdf
 | Stage | Tool | Detail |
 |---|---|---|
 | Search | paper-search-mcp CLI | `-s openalex,semantic`, 8 hits per source, optional year filter |
+| Citation chase | [references/citation-chase.md](references/citation-chase.md) | from one seed paper: its references and the IEEE papers citing it, most-cited first |
 | Filter | DOI prefix | keep `10.1109/` and `10.23919/` only, dedup by DOI |
 | Triage | [references/triage.md](references/triage.md) | citations → venue tier → year → author group |
 | Present | [references/output-template.md](references/output-template.md) | cards with translated abstracts + verdicts |
